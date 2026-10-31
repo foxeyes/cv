@@ -63,6 +63,9 @@ article {
 
     p {
       margin: 0;
+      &:not(:first-of-type) {
+        margin-top: var(--gap-max);
+      }
     }
 
     h3 {
