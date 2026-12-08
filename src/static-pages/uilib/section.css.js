@@ -6,7 +6,7 @@ export default /*css*/ `
   column-gap: var(--space-5);
   row-gap: var(--space-4);
   align-items: start;
-  padding: var(--section-padding) var(--page-padding);
+  padding: var(--section-padding) var(--page-padding-end) var(--section-padding) var(--page-padding);
   border-bottom: var(--rule-width) solid var(--rule);
 
   & > * {

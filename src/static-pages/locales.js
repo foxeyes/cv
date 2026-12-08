@@ -68,6 +68,15 @@ export function routeName(lang) {
 }
 
 /**
+ * The CV PDF of a language, published in `downloads/pdf/`.
+ * @param {Lang} lang
+ * @returns {String}
+ */
+export function pdfName(lang) {
+  return `Alex_Matiasevich_CV_${lang.toUpperCase()}.pdf`;
+}
+
+/**
  * Route fields besides src, title and the flags reach the shell through ROUTER/params:
  * they carry the screen language and the shell status texts for it.
  * @param {Lang} lang

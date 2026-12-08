@@ -1,7 +1,7 @@
 // Loading and error messages for async content, and the busy state of content being replaced.
 export default /*css*/ `
 [status] {
-  padding: var(--section-padding) var(--page-padding);
+  padding: var(--section-padding) var(--page-padding-end) var(--section-padding) var(--page-padding);
   font-size: var(--type-small);
   color: var(--muted);
 

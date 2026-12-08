@@ -1,5 +1,0 @@
-#!/bin/sh
-set -e
-
-npm run pdf
-git add src/static-pages/downloads/copy-pdf

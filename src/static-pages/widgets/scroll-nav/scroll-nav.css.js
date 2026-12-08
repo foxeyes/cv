@@ -1,9 +1,21 @@
 // A vertical pill fixed at the right edge, filled with the text color; its buttons use the page background color.
+// While it shows, the page content keeps clear of it through --page-padding-end.
 export default /*css*/ `
+:root {
+  --scroll-nav-inset: var(--space-4);
+  --scroll-nav-width: calc(var(--control-size) + 2 * var(--space-1));
+}
+
+@media screen and (width >= 760px) {
+  :root:has(scroll-nav:not([hidden])) {
+    --page-padding-end: calc(var(--scroll-nav-inset) + var(--scroll-nav-width) + var(--space-2));
+  }
+}
+
 scroll-nav {
   position: fixed;
   top: 50%;
-  right: var(--space-4);
+  right: var(--scroll-nav-inset);
   z-index: 1;
   display: flex;
   flex-direction: column;

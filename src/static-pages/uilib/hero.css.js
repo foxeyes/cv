@@ -4,7 +4,7 @@ export default /*css*/ `
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--space-5);
-  padding: var(--hero-padding) var(--page-padding) var(--section-padding);
+  padding: var(--hero-padding) var(--page-padding-end) var(--section-padding) var(--page-padding);
   border-bottom: var(--rule-width) solid var(--rule);
 
   & > * {

@@ -30,6 +30,10 @@ Markdown can carry these elements as inline HTML:
 - `[busy]`: dims the `main` content of a host whose content is being replaced; the delay avoids a flash on fast loads.
 - `[page-footer]`: footer line.
 
+## Page padding
+
+`--page-padding` is the side padding of the page. Content blocks (hero, sections, statuses) take their right padding from `--page-padding-end`, which equals it by default; a fixed control on the right edge can widen it while it shows.
+
 ## Theme
 
 Tokens follow the system color scheme. Any element with `data-theme="light"` or `"dark"` fixes it for the page (`:root:has([data-theme])`), so an application can bind the theme on an element it owns.

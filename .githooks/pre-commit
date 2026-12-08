@@ -1,0 +1,6 @@
+#!/bin/sh
+# Regenerates the CV PDFs and stages them, so they go into the commit being created.
+set -e
+
+npm run pdf
+git add src/static-pages/downloads/copy-pdf

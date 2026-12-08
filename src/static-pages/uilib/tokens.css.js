@@ -34,6 +34,8 @@ export default /*css*/ `
   --space-5: 2rem;
   --space-6: 4rem;
   --page-padding: clamp(1.25rem, 4vw, 2rem);
+  /* Right content padding; fixed page controls can widen it to keep content clear of them. */
+  --page-padding-end: var(--page-padding);
   --section-padding: clamp(2rem, 6vw, 4rem);
   --hero-padding: clamp(2rem, 8vw, 5rem);
 

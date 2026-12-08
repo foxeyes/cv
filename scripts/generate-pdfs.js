@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { createPageRenderer, styles } from './page-renderer.js';
 import { cvContent } from '../src/static-pages/sections/section.js';
-import { locales, languages } from '../src/static-pages/locales.js';
+import { locales, languages, pdfName } from '../src/static-pages/locales.js';
 
 let outDir = './src/static-pages/downloads/copy-pdf';
 
@@ -37,7 +37,6 @@ function pageFooter(name) {
 }
 
 for (let lang of languages) {
-  let file = `Alex_Matiasevich_CV_${lang.toUpperCase()}.pdf`;
   let html = /*html*/ `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -51,7 +50,7 @@ for (let lang of languages) {
 
   let page = await renderer.open(`${lang}.html`, html);
 
-  let outPath = path.join(outDir, file);
+  let outPath = path.join(outDir, pdfName(lang));
   await page.pdf({
     path: outPath,
     preferCSSPageSize: true,
