@@ -3,7 +3,7 @@ import routes from '../routes/routes.js';
 let accessToken = '';
 
 try {
-  // @ts-expect-error
+  // @ts-ignore: optional local secrets file
   accessToken = (await import('../../../secrets/access.js')).default;
 } catch (e) {
   console.warn('No access token found at ../../../secrets/access.js');

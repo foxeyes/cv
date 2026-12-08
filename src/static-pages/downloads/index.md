@@ -1,3 +1,0 @@
-- [Alex_Matiasevich_CV_EN.pdf](./downloads/pdf/Alex_Matiasevich_CV_EN.pdf)
-- [Alex_Matiasevich_CV_ES.pdf](./downloads/pdf/Alex_Matiasevich_CV_ES.pdf)
-- [Alex_Matiasevich_CV_RU.pdf](./downloads/pdf/Alex_Matiasevich_CV_RU.pdf)

@@ -1,93 +1,69 @@
 import fs from 'fs';
 import path from 'path';
-import puppeteer from 'puppeteer';
-import { md } from 'jsda-kit/node/md.js';
-import { applyData } from 'jsda-kit/iso/applyData.js';
-import styles from '../src/static-pages/css/index.css.js';
+import { createPageRenderer, styles } from './page-renderer.js';
+import { cvContent } from '../src/static-pages/sections/section.js';
+import { locales, languages } from '../src/static-pages/locales.js';
 
-let template = fs.readFileSync('./src/static-pages/pdf.tpl.html', 'utf8');
 let outDir = './src/static-pages/downloads/copy-pdf';
 
-let cvSources = [
-  { mdPath: './src/static-pages/cv.md', title: 'Alex Matiasevich - CV (EN)', file: 'Alex_Matiasevich_CV_EN.pdf' },
-  { mdPath: './src/static-pages/cv-es/index.md', title: 'Alex Matiasevich - CV (ES)', file: 'Alex_Matiasevich_CV_ES.pdf' },
-  { mdPath: './src/static-pages/cv-ru/index.md', title: 'Alex Matiasevich - CV (RU)', file: 'Alex_Matiasevich_CV_RU.pdf' },
-];
+fs.mkdirSync(outDir, {
+  recursive: true,
+});
 
-// Same styling the live site's <article> uses, minus the header/footer/side-panel chrome
-// that pdf.tpl.html deliberately doesn't include.
-const printStyles = /*css*/ `
-${styles}
-* {
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
+let renderer = await createPageRenderer();
+
+/**
+ * Chrome renders the footer in its own document inside the bottom page margin, without the page fonts.
+ * @param {String} name
+ * @returns {String}
+ */
+function pageFooter(name) {
+  return /*html*/ `
+    <style>
+      footer {
+        width: 100%;
+        margin: 0 14mm;
+        display: flex;
+        justify-content: space-between;
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        font-size: 7.5pt;
+        color: #555;
+      }
+    </style>
+    <footer>
+      <span>${name} · CV</span>
+      <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
+    </footer>`;
 }
 
-/* Keep headings glued to what follows them, and don't split list items/code blocks across pages. */
-h1, h2, h3, h4, h5, h6 {
-  break-after: avoid;
-  break-inside: avoid;
-}
-li, blockquote, pre {
-  break-inside: avoid;
-}
-/* The fade-in transition and 100dvh sizing are meant for an interactive single-viewport
-   screen, not a static paginated document. */
-* {
-  transition: none !important;
-  animation: none !important;
-  background-color: unset !important;
-}
-html, body {
-  height: auto !important;
-  font-size: 14px;
-}
-article {
-  min-height: auto !important;
-}
-/* Chrome's PDF text layer also mismaps "fi"/"fl" ligature glyphs - disable them. */
-article {
-  font-variant-ligatures: none;
-}
-`;
+for (let lang of languages) {
+  let file = `Alex_Matiasevich_CV_${lang.toUpperCase()}.pdf`;
+  let html = /*html*/ `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="${locales[lang].name}">
+  <title>${locales[lang].name} - CV</title>
+  <style>${styles}</style>
+</head>
+<body>${await cvContent(lang)}</body>
+</html>`;
 
-let cssDataUri = `data:text/css;base64,${Buffer.from(printStyles).toString('base64')}`;
-
-fs.mkdirSync(outDir, { recursive: true });
-
-const browser = await puppeteer.launch();
-
-for (const { mdPath, title, file } of cvSources) {
-  let html = applyData(template, {
-    DESCRIPTION: 'Alex Matiasevich CV',
-    AUTHOR: 'Alex Matiasevich',
-    KEYWORDS: 'CV, R&D, Symbiote.js, JSDA-Kit, CIT, rnd-pro.com',
-    TITLE: title,
-    BASE_PATH: './',
-    CSS_PATH: cssDataUri,
-    JS_PATH: '',
-    ICONS_LINK: '',
-    IMPORTMAP: '',
-    CONTENT: await md(mdPath),
-  });
-
-  let page = await browser.newPage();
-  await page.setViewport({ width: 1200, height: 1200 });
-  await page.setContent(html, { waitUntil: 'domcontentloaded' });
-  await page.emulateMediaType('screen');
+  let page = await renderer.open(`${lang}.html`, html);
 
   let outPath = path.join(outDir, file);
   await page.pdf({
     path: outPath,
-    format: 'A4',
-    printBackground: false,
-    margin: { top: '5mm', bottom: '5mm', left: '0mm', right: '5mm' },
-    // Chrome's experimental tagged-PDF (accessibility structure tree) generation scrambles
-    // the extracted/copy-pasted text order for this layout - plain text order is correct.
+    preferCSSPageSize: true,
+    printBackground: true,
+    displayHeaderFooter: true,
+    headerTemplate: '<span></span>',
+    footerTemplate: pageFooter(locales[lang].name),
+    // Chrome's tagged PDF output scrambles the copied text order of this grid layout.
     tagged: false,
   });
   await page.close();
   console.log(`Generated ${outPath}`);
 }
 
-await browser.close();
+await renderer.close();

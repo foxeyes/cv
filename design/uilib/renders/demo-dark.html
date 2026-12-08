@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>uilib demo</title>
+<style>
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../src/static-pages/copy-fonts/IBMPlexSans-Regular-Latin1.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../src/static-pages/copy-fonts/IBMPlexSans-Regular-Cyrillic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0400-052F, U+2116;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../src/static-pages/copy-fonts/IBMPlexSans-Medium-Latin1.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../src/static-pages/copy-fonts/IBMPlexSans-Medium-Cyrillic.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0400-052F, U+2116;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../../../src/static-pages/copy-fonts/IBMPlexMono-Regular-Latin1.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../../../src/static-pages/copy-fonts/IBMPlexMono-Regular-Cyrillic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0400-052F, U+2116;
+}
+
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #f4f4f4;
+  --ink: #111;
+  --background: light-dark(var(--paper), var(--ink));
+  --foreground: light-dark(var(--ink), var(--paper));
+  --muted: color-mix(in srgb, var(--foreground) 58%, var(--background));
+  --rule: color-mix(in srgb, var(--foreground) 22%, var(--background));
+
+  --font-text: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  --type-small: .8125rem;
+  --type-body: 1.0625rem;
+  --type-entry: 1.25rem;
+  --type-section: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+  --type-display: clamp(3.25rem, 1.8rem + 5.6vw, 7rem);
+  --line-reading: 1.5;
+  --line-heading: 1.05;
+  --line-display: .98;
+  --tracking-heading: -.02em;
+  --tracking-display: -.035em;
+
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1.25rem;
+  --space-5: 2rem;
+  --space-6: 4rem;
+  --page-padding: clamp(1.25rem, 4vw, 2rem);
+  --section-padding: clamp(2rem, 6vw, 4rem);
+  --hero-padding: clamp(2rem, 8vw, 5rem);
+
+  --rule-width: 1px;
+  --underline-offset: .3em;
+  --button-padding: .75rem 1.25rem;
+
+  --measure: 55ch;
+  --layout-max: 100rem;
+  --label-column: 12rem;
+  --date-column: 9rem;
+  --userpic-size: 2rem;
+
+  --transition: 160ms ease-out;
+}
+
+:root:has([data-theme='light']) {
+  color-scheme: light;
+}
+
+:root:has([data-theme='dark']) {
+  color-scheme: dark;
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-text);
+  font-size: var(--type-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-reading);
+  -webkit-text-size-adjust: 100%;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+blockquote,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--weight-medium);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: var(--rule-width);
+  text-underline-offset: var(--underline-offset);
+}
+
+/* Buttons read as text; the solid action style is the [button] primitive. */
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration-thickness: var(--rule-width);
+  text-underline-offset: var(--underline-offset);
+  cursor: pointer;
+}
+
+[aria-current] {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: var(--rule-width) solid var(--foreground);
+  outline-offset: var(--space-1);
+}
+
+time {
+  font-family: var(--font-mono);
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+[top-bar] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--page-padding);
+  border-bottom: var(--rule-width) solid var(--rule);
+  background: var(--background);
+  font-size: var(--type-small);
+
+  & > :first-child {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--type-body);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  & a:not([aria-current]) {
+    text-decoration: none;
+  }
+}
+
+[userpic] {
+  display: block;
+  width: var(--userpic-size);
+  height: var(--userpic-size);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+[switches] {
+  display: flex;
+  gap: var(--space-5);
+}
+
+[switch] {
+  display: flex;
+  gap: var(--space-2);
+  color: var(--muted);
+
+  & [aria-current] {
+    color: var(--foreground);
+  }
+}
+
+/* Options valued light and dark mark the scheme in use, including the system one before any choice. */
+[theme-switch] {
+  & [value='light'],
+  & [value='dark'] {
+    text-decoration-line: underline;
+  }
+
+  & [value='light'] {
+    color: light-dark(var(--foreground), var(--muted));
+    text-decoration-color: light-dark(currentColor, transparent);
+  }
+
+  & [value='dark'] {
+    color: light-dark(var(--muted), var(--foreground));
+    text-decoration-color: light-dark(transparent, currentColor);
+  }
+}
+
+
+[hero] {
+  padding: var(--hero-padding) var(--page-padding) var(--section-padding);
+  border-bottom: var(--rule-width) solid var(--rule);
+
+  & h1 {
+    margin-top: var(--space-4);
+    font-size: var(--type-display);
+    line-height: var(--line-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  & > p:first-child {
+    font-size: var(--type-small);
+  }
+
+  & blockquote {
+    max-width: var(--measure);
+    margin-top: var(--space-5);
+    padding: 0;
+    border: 0;
+
+    & p + p {
+      margin-top: var(--space-3);
+    }
+  }
+
+  & [actions] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+}
+
+
+[sections] > section {
+  display: grid;
+  grid-template-columns: minmax(var(--label-column), 1fr) minmax(0, 2.4fr);
+  column-gap: var(--space-5);
+  row-gap: var(--space-4);
+  align-items: start;
+  padding: var(--section-padding) var(--page-padding);
+  border-bottom: var(--rule-width) solid var(--rule);
+
+  & > * {
+    grid-column: 2;
+    max-width: calc(var(--measure) * 1.6);
+  }
+
+  & > h2 {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: var(--type-section);
+    line-height: var(--line-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  & > blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--muted);
+  }
+
+  @media screen and (width < 760px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    & > *,
+    & > h2 {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+}
+
+
+[sections] section > article {
+  display: grid;
+  grid-template-columns: var(--date-column) minmax(0, 1fr);
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: var(--rule-width) solid var(--rule);
+
+  & > * {
+    grid-column: 2;
+  }
+
+  & > p:has(> time:only-child) {
+    grid-column: 1;
+    grid-row: 1;
+    line-height: 1.9;
+  }
+
+  & h3 {
+    font-size: var(--type-entry);
+    line-height: var(--line-heading);
+  }
+
+  & strong {
+    font-weight: var(--weight-regular);
+    color: var(--muted);
+  }
+
+  & ul {
+    margin-top: var(--space-2);
+  }
+
+  @media screen and (width < 760px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    & > *,
+    & > p:has(> time:only-child) {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+}
+
+
+/* Markers sit on the text edge; the item text hangs after them, so wrapped lines stay aligned. */
+ul {
+  padding: 0;
+  list-style: none;
+
+  & ul {
+    margin-top: var(--space-1);
+  }
+
+  &:not([cols]) > li {
+    position: relative;
+    padding-left: var(--space-4);
+
+    &::before {
+      content: '+';
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+  }
+}
+
+li + li {
+  margin-top: var(--space-1);
+}
+
+ul[cols] {
+  columns: 2 14rem;
+  column-gap: var(--space-5);
+
+  & li {
+    margin: 0;
+    padding: var(--space-1) 0;
+    border-top: var(--rule-width) solid var(--rule);
+    break-inside: avoid;
+  }
+}
+
+
+[button] {
+  display: inline-block;
+  padding: var(--button-padding);
+  border: var(--rule-width) solid var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: var(--type-small);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+
+  &:hover {
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
+
+
+[status] {
+  padding: var(--section-padding) var(--page-padding);
+  font-size: var(--type-small);
+  color: var(--muted);
+
+  &[role='alert'] {
+    padding-block: var(--space-4);
+    color: var(--foreground);
+  }
+
+  & a,
+  & button {
+    margin-left: var(--space-3);
+  }
+
+  & button {
+    text-decoration-line: underline;
+  }
+}
+
+/* Dims the main content inside a busy host (sym-import and its wrapper use display: contents). The delay keeps fast replacements from flashing. */
+[busy] main {
+  opacity: .5;
+  transition: opacity var(--transition) 300ms;
+}
+
+
+[page-footer] {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--page-padding);
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+
+
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm;
+}
+
+@media print {
+  :root,
+  :root:has([data-theme]) {
+    color-scheme: light;
+  }
+
+  :root {
+    font-size: 11px;
+    font-variant-ligatures: none;
+    print-color-adjust: exact;
+
+    --paper: #fff;
+    --type-display: 3.5rem;
+    --page-padding: 0;
+    --section-padding: var(--space-5);
+    --hero-padding: 0;
+    --label-column: 10rem;
+    --transition: 0s;
+  }
+
+  [top-bar],
+  [page-footer],
+  [status],
+  [actions] {
+    display: none !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  [sections] section > article,
+  li,
+  blockquote {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body data-theme="dark">
+  <header top-bar>
+    <a href="#"><img userpic src="https://rnd-pro.com/idn/8376fadc-c650-4b74-ea9e-e4e35d545c00/320" alt="">Alex Matiasevich</a>
+    <div switches>
+      <span switch><a href="#" aria-current="page">EN</a><a href="#">ES</a><a href="#">RU</a></span>
+      <span switch theme-switch><button value="light">Light</button><button value="dark">Dark</button></span>
+    </div>
+  </header>
+  <main>
+    <article sections>
+      <header hero>
+        <p>Lead Product Engineer / Buenos Aires</p>
+        <h1>Alex<br>Matiasevich</h1>
+        <blockquote><p>I bring a strong technical background, a broad perspective, experience across multiple domains, and a deep understanding of how to build workflows with AI.</p><p>Работаю на всём жизненном цикле продукта: от дизайна до архитектуры сложных систем.</p></blockquote>
+        <p actions><a button href="#">Download CV (PDF)</a></p>
+      </header>
+      <section><h2>Location</h2><p>Buenos Aires, Argentina (GMT-3)</p><p><strong>Open to remote collaboration across time zones.</strong></p></section>
+      <section><h2>Skills &amp; Experience</h2><ul cols><li>AI Native Engineering</li><li>R&amp;D</li><li>Team leadership</li><li>Web Components</li><li>Canvas API, SVG, WebGL</li><li>UX/UI Design, Design systems</li><li>Design-in-code</li><li>DevRel</li></ul></section>
+      <section><h2>Career Highlights</h2>
+        <article><h3><a href="#">RND-PRO.com</a></h3><p><strong>CTO, Tech Lead</strong></p><p><time>2022 - present</time></p><ul><li>Led a team of experienced R&amp;D engineers</li><li>Developed AI-assisted engineering workflows and standards</li></ul></article>
+        <article><h3>ZNAPZ (now <a href="#">Naviam</a>)</h3><p><strong>Senior Web Developer</strong></p><p><time>2018 - 2020</time></p><ul><li>Delivered several in-house products end-to-end:<ul><li>Infrastructure monitoring tool</li><li>Asset ordering tool</li></ul></li></ul></article>
+        <article><h3>Dressformer</h3><p><strong>Tech lead</strong></p><p><time>2015 - 2016</time></p><p>The goal was to enable online virtual fitting: showing garments on a mannequin configured to match a user's body measurements.</p></article>
+      </section>
+      <section><h2>Note</h2><blockquote><p>This is only part of my story. Each stage includes achievements, solutions and context that I would be glad to discuss.</p></blockquote></section>
+    </article>
+    <p status>Loading...</p>
+    <p status role="alert">Could not load this section.</p>
+  </main>
+  <footer page-footer><span>&copy; 2026</span><span>Built with <a href="#">JSDA-Kit</a></span></footer>
+</body>
+</html>

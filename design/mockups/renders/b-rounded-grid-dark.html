@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B. Rounded grid</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&family=Roboto+Condensed:wght@400;500&display=swap">
+<style>
+:root {
+  --canvas: #f5f6f7;
+  --surface: #fff;
+  --ink: #212529;
+  --muted: #595f65;
+  --line: #d9dcde;
+  --radius: 1rem;
+  --gap: 2px;
+  --pad: clamp(.75rem, 3vw, 1.5rem);
+}
+
+:root[data-theme='dark'] {
+  --canvas: #111315;
+  --surface: #1d2024;
+  --ink: #eceef0;
+  --muted: #a3a9af;
+  --line: #33383d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 1rem/1.45 'Roboto Condensed', sans-serif;
+  padding: var(--pad);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.block {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--canvas);
+  font-weight: 500;
+  white-space: nowrap;
+
+  &[current] {
+    background: var(--ink);
+    color: var(--surface);
+  }
+}
+
+.round {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+  flex: none;
+
+  &.light {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+}
+
+.top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+
+  & .identity {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-right: auto;
+
+    & img {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+    }
+
+    & strong {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 500;
+    }
+
+    & span {
+      color: var(--muted);
+      font-size: .875rem;
+    }
+  }
+
+  & nav, & .langs {
+    display: flex;
+    gap: .25rem;
+  }
+}
+
+.intro {
+  grid-column: span 8;
+  padding: 2rem;
+
+  & h1 {
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -.02em;
+  }
+
+  & p {
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+    max-width: 52ch;
+    color: var(--muted);
+  }
+}
+
+.side {
+  grid-column: span 4;
+  display: grid;
+  gap: var(--gap);
+
+  & .block {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+  }
+
+  & h2 {
+    font-size: .8125rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  & .pdf {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--ink);
+    color: var(--surface);
+
+    & strong {
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    & .round {
+      background: var(--surface);
+      color: var(--ink);
+    }
+  }
+}
+
+.skills {
+  grid-column: 1 / -1;
+
+  & h2 {
+    font-size: 1.375rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  & div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+  }
+}
+
+.heading {
+  grid-column: 1 / -1;
+  padding: 1.75rem .5rem .75rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.job {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem 1rem;
+
+  & .pill {
+    height: 2rem;
+    font-size: .875rem;
+    justify-self: start;
+    grid-column: 1 / -1;
+  }
+
+  & h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  & .role {
+    color: var(--muted);
+  }
+
+  & ul {
+    grid-column: 1 / -1;
+    padding-left: 1.1rem;
+    color: var(--muted);
+  }
+}
+
+@media (width < 760px) {
+  .top nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .intro, .side, .job {
+    grid-column: 1 / -1;
+  }
+
+  .intro {
+    padding: 1.5rem;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="top block">
+      <a class="identity" href="#">
+        <img src="https://rnd-pro.com/idn/8376fadc-c650-4b74-ea9e-e4e35d545c00/320" alt="">
+        <div><strong>Alex Matiasevich</strong><span>Lead Product Engineer</span></div>
+      </a>
+      <nav><a class="pill" href="#" current>CV</a><a class="pill" href="#" >Publications</a><a class="pill" href="#" >Social</a></nav>
+      <div class="langs"><a class="pill" href="#" current>EN</a><a class="pill" href="#" >ES</a><a class="pill" href="#" >RU</a></div>
+      <a class="round light" href="#" aria-label="Light theme"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+    </header>
+    <div class="intro block">
+      <h1>Alex Matiasevich</h1>
+      <p>I bring a strong technical background, a broad perspective, experience across multiple domains, and a deep understanding of how to build workflows with AI. I take on work across the full product lifecycle, from visual and functional design and full-stack implementation of complex systems to shaping product concepts and development strategy.</p>
+    </div>
+    <div class="side">
+      <a class="block pdf" href="#"><div><h2>Download</h2><strong>CV in PDF</strong></div><span class="round"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <div class="block"><h2>Location</h2><p>Buenos Aires, Argentina (GMT-3)</p><p>Open to remote collaboration across time zones.</p></div>
+      <div class="block"><h2>Languages</h2><p>English (fluent, technical)<br>Spanish (intermediate)<br>Russian (native)</p></div>
+    </div>
+    <div class="skills block">
+      <h2>Skills &amp; Experience</h2>
+      <div><span class="pill">AI Native Engineering</span><span class="pill">R&D</span><span class="pill">Team leadership</span><span class="pill">Modern JavaScript, TypeScript, Node.js</span><span class="pill">Modern frontend</span><span class="pill">JAMStack, SSG, SSR, SPA</span><span class="pill">Web Components</span><span class="pill">Decentralized system architecture</span><span class="pill">PostgreSQL, SQLite, MongoDB, Redis</span><span class="pill">RabbitMQ / Kafka / NATS</span><span class="pill">Docker Compose / Swarm / Kubernetes</span><span class="pill">Cloudflare, AWS, Google Cloud</span><span class="pill">Canvas API, SVG, WebGL</span><span class="pill">UX/UI Design, Design systems</span><span class="pill">Design-in-code</span><span class="pill">2D/3D graphics</span><span class="pill">Dialog interfaces</span><span class="pill">DeFi, Web3</span><span class="pill">Open Source maintenance</span><span class="pill">DevRel</span></div>
+    </div>
+    <h2 class="heading">Career Highlights</h2>
+    
+    <article class="job block">
+      <span class="pill">2022 - present</span>
+      <div><h3>RND-PRO.com</h3><p class="role">CTO, Tech Lead</p></div>
+      <a class="round" href="#" aria-label="RND-PRO.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul><li>Led a team of experienced R&D engineers</li><li>Designed the architecture for a complex decentralized messaging platform</li><li>Created the open-source foundation for internal products and client solutions</li><li>Developed AI-assisted engineering workflows and standards</li></ul>
+    </article>
+    <article class="job block">
+      <span class="pill">2020 - 2022</span>
+      <div><h3>Uploadcare</h3><p class="role">Tech Lead</p></div>
+      <a class="round" href="#" aria-label="Uploadcare"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul><li>Led the technical direction of File Uploader, one of the key products</li><li>Designed a composable library for file-upload workflows</li><li>Created a UI framework for widgets and micro-frontends</li></ul>
+    </article>
+    <article class="job block">
+      <span class="pill">2018 - 2020</span>
+      <div><h3>ZNAPZ (now Naviam)</h3><p class="role">Senior Web Developer</p></div>
+      <a class="round" href="#" aria-label="ZNAPZ (now Naviam)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul><li>Delivered in-house products end-to-end on IBM Maximo</li><li>Implemented a GraphQL-like API for IBM Maximo EAM over JSON-RPC</li></ul>
+    </article>
+    <article class="job block">
+      <span class="pill">2015 - 2018</span>
+      <div><h3>QUESTIONSTAR</h3><p class="role">Lead frontend developer / UX engineer</p></div>
+      <a class="round" href="#" aria-label="QUESTIONSTAR"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul><li>Developed a complex online-survey editor from scratch</li><li>Created a graph-based data architecture with granular updates</li></ul>
+    </article>
+  </div></body>
+</html>

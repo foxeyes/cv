@@ -58,8 +58,8 @@ article {
     margin: 0;
     margin-bottom: 2lh;
     padding: var(--gap-max);
-    border: var(--gap-min) solid currentColor;
-    box-shadow: 5px 5px 0 currentColor;
+    border: var(--gap-min) solid var(--clr-2);
+    box-shadow: 5px 5px 0 var(--clr-2);
 
     p {
       margin: 0;

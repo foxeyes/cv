@@ -1,1 +1,2 @@
-import {} from '../../ui-components/universal/side-panel/logic.js';
+import '../widgets/graph-scene/graph-scene.js';
+import '../widgets/scroll-nav/scroll-nav.js';

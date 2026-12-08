@@ -11,4 +11,7 @@ export default {
   arrow_back: 'arrow_back',
   dashboard: 'dashboard',
   chevron_right: 'chevron_right',
+  expand_less: 'expand_less',
+  expand_more: 'expand_more',
+  remove: 'remove',
 };

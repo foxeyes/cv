@@ -70,11 +70,12 @@ export default {
   },
   sitemap: {
     enabled: true,
-    baseUrl: 'https://my-site.com/',
+    baseUrl: 'https://alex.rnd-pro.com/',
     exclude: [
       '/dashboard/',
       '/404/',
       '/login/',
+      '/sections/',
     ],
   },
   markdown: {
